@@ -1,0 +1,37 @@
+<svg width="480" height="320" viewBox="0 0 480 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="480" height="320" rx="28" fill="#EEF2FF"/>
+  <circle cx="90" cy="68" r="54" fill="#E0E7FF"/>
+  <circle cx="406" cy="250" r="68" fill="#E0F2FE"/>
+  <path d="M124 180C124 128 176 92 240 92C304 92 356 128 356 180" stroke="#4F46E5" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>
+  <path d="M148 228C184 252 296 252 332 228" stroke="#0284C7" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>
+
+  <!-- Central Community Hub Card -->
+  <rect x="172" y="114" width="136" height="108" rx="20" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2"/>
+  <circle cx="240" cy="148" r="20" fill="#4F46E5"/>
+  <circle cx="240" cy="148" r="8" fill="#FFFFFF"/>
+  <rect x="196" y="182" width="88" height="10" rx="5" fill="#E0E7FF"/>
+  <rect x="210" y="200" width="60" height="8" rx="4" fill="#BAE6FD"/>
+
+  <!-- Left Neighbor House Card -->
+  <rect x="44" y="138" width="104" height="92" rx="18" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2"/>
+  <path d="M74 174L96 156L118 174V198H74V174Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="64" y="208" width="64" height="8" rx="4" fill="#CBD5E1"/>
+
+  <!-- Right Neighbor House Card -->
+  <rect x="332" y="138" width="104" height="92" rx="18" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2"/>
+  <path d="M362 174L384 156L406 174V198H362V174Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="352" y="208" width="64" height="8" rx="4" fill="#CBD5E1"/>
+
+  <!-- Top Badge -->
+  <rect x="176" y="42" width="128" height="36" rx="18" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2"/>
+  <circle cx="198" cy="60" r="8" fill="#10B981"/>
+  <rect x="214" y="56" width="70" height="8" rx="4" fill="#4F46E5" opacity="0.8"/>
+
+  <!-- Bottom Rating Card -->
+  <rect x="180" y="246" width="120" height="34" rx="17" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2"/>
+  <circle cx="204" cy="263" r="6" fill="#F59E0B"/>
+  <circle cx="222" cy="263" r="6" fill="#F59E0B"/>
+  <circle cx="240" cy="263" r="6" fill="#F59E0B"/>
+  <circle cx="258" cy="263" r="6" fill="#F59E0B"/>
+  <circle cx="276" cy="263" r="6" fill="#F59E0B"/>
+</svg>

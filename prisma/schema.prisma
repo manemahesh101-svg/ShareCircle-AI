@@ -1,0 +1,177 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../server/node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum ItemCondition {
+  NEW
+  LIKE_NEW
+  GOOD
+  FAIR
+}
+
+enum ItemStatus {
+  AVAILABLE
+  BORROWED
+  UNAVAILABLE
+}
+
+enum BorrowRequestStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELLED
+}
+
+enum TransactionStatus {
+  SCHEDULED
+  ACTIVE
+  RETURN_REQUESTED
+  COMPLETED
+  OVERDUE
+  CANCELLED
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String   @db.VarChar(120)
+  email        String   @unique @db.VarChar(255)
+  password     String   @db.VarChar(255)
+  phone        String?  @db.VarChar(20)
+  city         String   @db.VarChar(100)
+  area         String   @db.VarChar(150)
+  latitude     Float?
+  longitude    Float?
+  profileImage String?  @db.VarChar(500)
+  role         UserRole @default(USER)
+  createdAt    DateTime @default(now())
+
+  items               Item[]          @relation("UserItems")
+  borrowRequests      BorrowRequest[] @relation("BorrowerRequests")
+  borrowerTransactions Transaction[]  @relation("BorrowerTransactions")
+  ownerTransactions   Transaction[]   @relation("OwnerTransactions")
+  reviewsGiven        Review[]        @relation("ReviewsGiven")
+  reviewsReceived     Review[]        @relation("ReviewsReceived")
+  notifications       Notification[]
+
+  @@index([city, area])
+  @@index([latitude, longitude])
+  @@map("users")
+}
+
+model Item {
+  id                Int           @id @default(autoincrement())
+  ownerId           Int
+  title             String        @db.VarChar(150)
+  description       String        @db.Text
+  category          String        @db.VarChar(80)
+  condition         ItemCondition @default(GOOD)
+  images            Json
+  city              String        @db.VarChar(100)
+  area              String        @db.VarChar(150)
+  availabilityStart DateTime
+  availabilityEnd   DateTime
+  maxBorrowDays     Int           @default(7)
+  status            ItemStatus    @default(AVAILABLE)
+  createdAt         DateTime      @default(now())
+
+  owner          User            @relation("UserItems", fields: [ownerId], references: [id], onDelete: Cascade)
+  borrowRequests BorrowRequest[]
+  transactions   Transaction[]
+
+  @@index([ownerId])
+  @@index([category])
+  @@index([status])
+  @@index([city, area])
+  @@index([availabilityStart, availabilityEnd])
+  @@map("items")
+}
+
+model BorrowRequest {
+  id         Int                 @id @default(autoincrement())
+  itemId     Int
+  borrowerId Int
+  startDate  DateTime
+  endDate    DateTime
+  message    String?             @db.Text
+  status     BorrowRequestStatus @default(PENDING)
+  createdAt  DateTime            @default(now())
+
+  item        Item         @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  borrower    User         @relation("BorrowerRequests", fields: [borrowerId], references: [id], onDelete: Cascade)
+  transaction Transaction?
+
+  @@index([itemId])
+  @@index([borrowerId])
+  @@index([status])
+  @@index([itemId, borrowerId, status])
+  @@map("borrow_requests")
+}
+
+model Transaction {
+  id                 Int               @id @default(autoincrement())
+  requestId          Int               @unique
+  itemId             Int
+  borrowerId         Int
+  ownerId            Int
+  borrowDate         DateTime          @default(now())
+  expectedReturnDate DateTime
+  actualReturnDate   DateTime?
+  status             TransactionStatus @default(ACTIVE)
+
+  request  BorrowRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  item     Item          @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  borrower User          @relation("BorrowerTransactions", fields: [borrowerId], references: [id], onDelete: Cascade)
+  owner    User          @relation("OwnerTransactions", fields: [ownerId], references: [id], onDelete: Cascade)
+  reviews  Review[]
+
+  @@index([itemId])
+  @@index([borrowerId])
+  @@index([ownerId])
+  @@index([status])
+  @@map("transactions")
+}
+
+model Review {
+  id             Int      @id @default(autoincrement())
+  transactionId  Int
+  reviewerId     Int
+  reviewedUserId Int
+  rating         Int
+  comment        String?  @db.Text
+  createdAt      DateTime @default(now())
+
+  transaction  Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  reviewer     User        @relation("ReviewsGiven", fields: [reviewerId], references: [id], onDelete: Cascade)
+  reviewedUser User        @relation("ReviewsReceived", fields: [reviewedUserId], references: [id], onDelete: Cascade)
+
+  @@unique([transactionId, reviewerId])
+  @@index([transactionId])
+  @@index([reviewerId])
+  @@index([reviewedUserId])
+  @@map("reviews")
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  message   String   @db.VarChar(500)
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+  @@index([createdAt])
+  @@map("notifications")
+}
