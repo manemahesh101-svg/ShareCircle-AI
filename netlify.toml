@@ -1,0 +1,9 @@
+# Build only the React + Vite frontend in client/.
+# The Express/MySQL backend in server/ is not deployed on Netlify.
+[build]
+  base = "client"
+  # Install dependencies (including devDependencies such as vite) before building,
+  # so the build works even when the dependency install step is skipped.
+  command = "npm ci --include=dev && npm run build"
+  # Relative to the base directory, so this resolves to client/dist.
+  publish = "dist"
